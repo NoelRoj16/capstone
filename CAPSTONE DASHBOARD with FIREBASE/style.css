@@ -1,0 +1,232 @@
+/* 1. VARIABLES & THEMING */
+:root {
+    /* DEFAULT DARK MODE */
+    --bg-body: #0d0d0d;
+    --bg-sidebar: #121212;
+    --bg-card: #1c1c1c;
+    
+    /* TEXT COLORS */
+    --text-main: #ffffff;       /* Pure White */
+    --text-muted: #d1d5db;      /* Light Grey */
+    --text-muted-bright: #f3f4f6; /* Almost white for critical values */
+    --border-color: #333333;
+    
+    /* ACCENT COLORS (Main Theme) */
+    --accent-color: #a4f13b;    /* NEON GREEN */
+    --accent-hover: #8cd629;
+    --primary-gradient: linear-gradient(135deg, #a4f13b 0%, #198754 100%);
+    
+    /* NEON NPK COLORS */
+    --color-n: #00e5ff;         /* Nitrogen: Electric Cyan */
+    --color-p: #ff4081;         /* Phosphorus: Neon Pink */
+    --color-k: #ff9100;         /* Potassium: Bright Orange */
+    
+    /* NEON ENV COLORS */
+    --color-moisture: #2979ff;  /* Neon Azure Blue */
+    --color-temp: #ff1744;      /* Neon Red */
+    
+    /* INPUTS */
+    --input-bg: #2a2a2a;
+}
+
+/* LIGHT MODE OVERRIDES */
+body.light-mode {
+    --bg-body: #f3f4f6;
+    --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --text-muted-bright: #374151;
+    --border-color: #e5e7eb;
+    --input-bg: #f9fafb;
+    
+    /* Darker colors for light mode so they are readable on white */
+    --color-n: #0288d1;
+    --color-p: #c2185b;
+    --color-k: #f57c00;
+    --color-moisture: #0288d1; 
+    --color-temp: #d32f2f;
+}
+
+/* 2. BASE STYLES */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#wrapper { display: flex; width: 100%; align-items: stretch; }
+
+/* 3. SIDEBAR STYLING */
+#sidebar-wrapper {
+    min-width: 260px;
+    max-width: 260px;
+    min-height: 100vh;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    transition: all 0.3s;
+}
+
+.brand-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+/* Sidebar Links */
+.list-group-item {
+    background: transparent !important;
+    color: #e5e5e5 !important; /* Brighter grey */
+    border: none !important;
+    padding: 12px 20px;
+    font-weight: 500;
+    border-radius: 12px;
+    margin-bottom: 5px;
+    transition: all 0.2s;
+}
+
+.list-group-item:hover {
+    color: var(--text-main) !important;
+    background-color: rgba(255,255,255,0.1) !important;
+}
+
+.list-group-item.active {
+    background-color: var(--accent-color) !important;
+    color: #000 !important;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(164, 241, 59, 0.4);
+}
+
+.sidebar-footer {
+    background-color: rgba(255,255,255,0.05);
+}
+
+/* 4. MAIN CONTENT AREA */
+#page-content-wrapper { width: 100%; }
+
+.navbar {
+    background-color: var(--bg-sidebar);
+    border-color: var(--border-color) !important;
+}
+
+/* 5. TEXT UTILITIES OVERRIDE (FOR READABILITY) */
+.text-muted { color: var(--text-muted) !important; }
+.text-muted-bright { color: var(--text-muted-bright) !important; }
+.text-main { color: var(--text-main) !important; }
+.text-white-50 { color: rgba(255, 255, 255, 0.75) !important; } /* Bright Silver */
+
+
+/* 6. CARDS & WIDGETS */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.icon-box { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+
+/* NEON COLORS & GLOWS */
+/* Nitrogen */
+.text-blue { color: var(--color-n) !important; }
+.bg-blue { background-color: var(--color-n) !important; }
+.bg-blue-soft { background: rgba(0, 229, 255, 0.15); color: var(--color-n); }
+
+/* Phosphorus */
+.text-pink { color: var(--color-p) !important; }
+.bg-pink { background-color: var(--color-p) !important; }
+.bg-pink-soft { background: rgba(255, 64, 129, 0.15); color: var(--color-p); }
+
+/* Potassium */
+.text-orange { color: var(--color-k) !important; }
+.bg-orange { background-color: var(--color-k) !important; }
+.bg-orange-soft { background: rgba(255, 145, 0, 0.15); color: var(--color-k); }
+
+/* Moisture */
+.text-moisture { color: var(--color-moisture) !important; }
+.bg-moisture-soft { background: rgba(41, 121, 255, 0.15); color: var(--color-moisture); }
+.val-moisture { color: var(--color-moisture); text-shadow: 0 0 15px rgba(41, 121, 255, 0.4); }
+
+/* Temperature */
+.text-temp { color: var(--color-temp) !important; }
+.bg-temp-soft { background: rgba(255, 23, 68, 0.15); color: var(--color-temp); }
+.val-temp { color: var(--color-temp); text-shadow: 0 0 15px rgba(255, 23, 68, 0.4); }
+
+
+/* 7. OTHER UI ELEMENTS */
+.text-accent { color: var(--accent-color) !important; }
+.bg-accent { background-color: var(--accent-color) !important; }
+
+.btn-accent {
+    background-color: var(--accent-color);
+    color: #000;
+    border: none;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+.btn-accent:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.bg-gradient-primary { background: var(--primary-gradient); }
+
+.circle-decoration {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 150px;
+    height: 150px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.pump-status-icon i.fa-spin {
+    animation: spin 0.5s linear infinite;
+    opacity: 1 !important;
+    color: #fff;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Form Inputs */
+.form-control {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: #ffffff;
+    border-radius: 10px;
+}
+.form-control::placeholder { color: #999; }
+.form-control:focus {
+    background-color: var(--input-bg);
+    color: #ffffff;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(164, 241, 59, 0.1);
+}
+
+/* Tables */
+.table { color: var(--text-main); }
+.table thead th { 
+    background-color: var(--bg-card); 
+    color: #e5e5e5; /* Bright header */
+    border-bottom: 1px solid var(--border-color);
+}
+.table td { border-bottom: 1px solid var(--border-color); }
+.table-hover tbody tr:hover {
+    color: var(--text-main);
+    background-color: rgba(255,255,255,0.05);
+}
+
+/* Utilities */
+.btn-icon-only {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--input-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+.fade-in { animation: fadeIn 0.3s ease-in; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
